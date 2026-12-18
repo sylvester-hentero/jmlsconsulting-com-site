@@ -12,6 +12,25 @@
   'use strict';
 
   /* ==========================================================================
+     0. Legacy Single-Page Anchor Migration
+        Old URLs like /#about or /#faq pointed at in-page sections that now live
+        on dedicated pages. Redirect gracefully when the anchor is missing.
+     ========================================================================== */
+  if (location.pathname === '/' || location.pathname === '/index.html') {
+    const legacyAnchors = {
+      'about': '/about/',
+      'what-we-do': '/services/',
+      'models': '/services/#models',
+      'faq': '/faq/'
+    };
+    const hashId = decodeURIComponent(location.hash.slice(1));
+    if (hashId && legacyAnchors[hashId] && !document.getElementById(hashId)) {
+      location.replace(legacyAnchors[hashId]);
+      return;
+    }
+  }
+
+  /* ==========================================================================
      1. Popover API Feature Detection & Responsive Site Navigation (navbar guide)
      ========================================================================== */
   if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
@@ -91,16 +110,11 @@
       requestAnimationFrame(updateNavLayout);
     });
 
-    // Close collapsed popover menu when an anchor link is activated
+    // Close collapsed popover menu when any navigation link is activated
+    // (aria-current="page" is set statically per page in the HTML)
     siteMenu.addEventListener('click', (event) => {
-      const link = event.target.closest('a[href^="#"]');
+      const link = event.target.closest('a');
       if (!link) return;
-
-      // Update aria-current="page" on active section link
-      siteMenu.querySelectorAll('a[aria-current="page"]').forEach((el) => {
-        el.removeAttribute('aria-current');
-      });
-      link.setAttribute('aria-current', 'page');
 
       if (!header.classList.contains('is-wide') && typeof siteMenu.hidePopover === 'function') {
         try {

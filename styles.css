@@ -2061,3 +2061,117 @@ textarea.form-control {
     display: none;
   }
 }
+
+/* ==========================================================================
+   Multi-Page Additions
+   ========================================================================== */
+
+/* Subpages begin directly beneath the fixed header — clear its height.
+   Applied to the first <section> of pages without a full-bleed hero. */
+.section-light.page-first,
+.section-ivory.page-first {
+  padding-block-start: calc(var(--header-height-initial) + clamp(2rem, 5vw, 4rem));
+}
+
+.faq-section.page-first {
+  padding-block-start: calc(var(--header-height-initial) + clamp(3rem, 6vw, 5rem));
+}
+
+/* Homepage "Explore" teaser card grid */
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+  gap: 1.5rem;
+  margin-block-start: 2.75rem;
+}
+
+.explore-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.9rem 1.65rem;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border-light);
+  border-block-start: 3px solid var(--color-gold-500);
+  border-radius: 0.6rem;
+  color: var(--color-navy-800);
+  text-decoration: none;
+  transition: transform 0.25s var(--ease-editorial), box-shadow 0.25s var(--ease-editorial), border-color 0.25s var(--ease-editorial);
+}
+
+.explore-card:hover,
+.explore-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(3, 27, 43, 0.14);
+  border-color: var(--color-border-gold);
+}
+
+.explore-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-gold-700);
+}
+
+.explore-card h3 {
+  margin: 0;
+  font-size: 1.45rem;
+  line-height: 1.25;
+  color: var(--color-navy-900);
+}
+
+.explore-card p {
+  margin: 0;
+  flex-grow: 1;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--color-slate-600);
+}
+
+.explore-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-navy-800);
+}
+
+.explore-cta svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+  transition: transform 0.25s var(--ease-editorial);
+}
+
+.explore-card:hover .explore-cta svg,
+.explore-card:focus-visible .explore-cta svg {
+  transform: translateX(4px);
+}
+
+/* Highlighted contact card variant */
+.explore-card-cta {
+  background-color: var(--color-navy-900);
+  border-color: rgba(197, 133, 59, 0.45);
+}
+
+.explore-card-cta h3 {
+  color: var(--color-white);
+}
+
+.explore-card-cta p {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.explore-card-cta .explore-kicker {
+  color: var(--color-gold-300);
+}
+
+.explore-card-cta .explore-cta {
+  color: var(--color-gold-300);
+}
