@@ -2,9 +2,9 @@
 
 All notable changes to the JMLS Consulting website. Statuses: `IN_PROGRESS`, `BUILT_LOCALLY_NOT_DEPLOYED`, `DEPLOYED`. Deployment target: Cloudflare Pages (`jmlsconsulting-com-site` → `jmlsconsulting.com`, `www.jmlsconsulting.com`).
 
-## 2026-12-17 — Multi-page restructure (split single page into sections) — BUILT_LOCALLY_NOT_DEPLOYED
+## 2026-12-17 — Multi-page restructure (split single page into sections) — DEPLOYED
 
-**Status:** BUILT_LOCALLY_NOT_DEPLOYED (pushed to `origin/main`; Cloudflare Pages Git integration deploys automatically once the build completes).
+**Status:** DEPLOYED 2026-12-18 via `wrangler pages deploy` (deployment `5f911c2d.jmlsconsulting-com-site.pages.dev`, Production/`main`). Note: the Pages GitHub integration did not auto-build recent pushes, so deployments are currently done manually with wrangler. Verified live on `jmlsconsulting.com` and `www.jmlsconsulting.com`: all five routes return 200 and `POST /api/contact` responds with validation JSON.
 
 ### Changed
 - Split the former single-page `index.html` (~1,100 lines) into five pages sharing one header/footer pattern, `styles.css`, and `app.js`:
